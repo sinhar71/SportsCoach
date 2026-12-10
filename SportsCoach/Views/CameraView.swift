@@ -26,10 +26,14 @@ struct CameraView: View {
   @Bindable var wearablesVM: WearablesViewModel
   @State private var showSettingsMenu: Bool = false
   @State private var isLaunchingUpdate: Bool = false
+  @State private var showCoachChat: Bool = false
+  @State private var chatViewModel: CoachChatViewModel
 
   init(wearables: WearablesInterface, wearablesVM: WearablesViewModel) {
-    self._viewModel = State(wrappedValue: CameraViewModel(wearables: wearables))
+    let cameraVM = CameraViewModel(wearables: wearables)
+    self._viewModel = State(wrappedValue: cameraVM)
     self._wearablesVM = Bindable(wearablesVM)
+    self._chatViewModel = State(wrappedValue: CoachChatViewModel(cameraViewModel: cameraVM))
   }
 
   private var isUpdateRequired: Bool {
@@ -103,6 +107,40 @@ struct CameraView: View {
       Text("To preview your glasses camera, you'll be taken to the Meta AI app to grant access, then returned here.")
     }
     .navigationBarHidden(true)
+    .sheet(isPresented: $showCoachChat) {
+      CoachChatView(viewModel: chatViewModel, onDismiss: { showCoachChat = false })
+        .presentationDetents([.large])
+        .presentationDragIndicator(.hidden)
+        .onAppear { chatViewModel.prepareNewSession() }
+    }
+    .sheet(isPresented: Binding(
+      get: { !viewModel.pendingCoachFrames.isEmpty },
+      set: { if !$0 { viewModel.pendingCoachFrames = [] } }
+    )) {
+      FramePreviewSheet(
+        frames: viewModel.pendingCoachFrames,
+        onAnalyse: {
+          chatViewModel.setFrames(viewModel.pendingCoachFrames)
+          viewModel.pendingCoachFrames = []
+          // Dismiss the frame capture preview so the camera background
+          // is clean when the chat sheet opens over it.
+          viewModel.dismissCapturePreview()
+          // End the glasses session now — the footage is captured and we no
+          // longer need the stream. Ending the session drops the RB Wi-Fi
+          // Direct connection, allowing iOS to reconnect to the home Wi-Fi
+          // automatically so the coaching server becomes reachable.
+          if viewModel.hasSession {
+            viewModel.endSession()
+          }
+          showCoachChat = true
+        },
+        onDiscard: {
+          viewModel.pendingCoachFrames = []
+        }
+      )
+      .presentationDetents([.large])
+      .presentationDragIndicator(.visible)
+    }
   }
 
   // MARK: - Preview background
@@ -299,7 +337,7 @@ struct CameraView: View {
     )
   }
 
-  /// In-session toolbar (Preview / Photo / Record / Mic), kept laid out so the
+  /// In-session toolbar (Preview / Photo / Record / Mic / Coach), kept laid out so the
   /// session button below holds a fixed Y. Hidden without a session; Preview leads as
   /// the gateway and is the lone enabled control in session-ready, the rest enabling
   /// once streaming.
@@ -309,6 +347,7 @@ struct CameraView: View {
       photoButton
       recordPill
       micToggle
+      coachButton
     }
     .opacity(viewModel.hasSession ? 1 : 0)
   }
@@ -431,14 +470,9 @@ struct CameraView: View {
         if viewModel.isRecording {
           RecordingTimerLabel(viewModel: viewModel)
         } else {
-          HStack(spacing: 8) {
-            Image(systemName: "video.fill")
-              .font(.system(size: 15, weight: .semibold))
-              .foregroundStyle(Color.recordAccent)
-            Text("Record")
-              .font(.system(size: 15, weight: .semibold))
-              .foregroundStyle(.white)
-          }
+          Image(systemName: "video.fill")
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(Color.recordAccent)
         }
       }
       .frame(maxWidth: .infinity)
@@ -457,6 +491,30 @@ struct CameraView: View {
     .accessibilityIdentifier("record_button")
     .disabled(!recordControlEnabled)
     .opacity(recordControlEnabled ? 1 : 0.35)
+  }
+
+  /// Coach AI chat button — opens the CoachChatView sheet.
+  /// Available as soon as a session exists (you may want to ask about technique
+  /// even before or after the live preview).
+  private var coachButton: some View {
+    Button {
+      showCoachChat = true
+    } label: {
+      Image(systemName: "brain.head.profile")
+        .font(.system(size: 16, weight: .semibold))
+        .foregroundStyle(chatViewModel.isAnalysing ? .yellow : .white)
+        .frame(width: 50, height: 50)
+        .background(.ultraThinMaterial)
+        .clipShape(Circle())
+        .overlay {
+          if chatViewModel.isAnalysing {
+            Circle()
+              .stroke(Color.yellow.opacity(0.8), lineWidth: 2)
+          }
+        }
+    }
+    .accessibilityIdentifier("coach_chat_button")
+    .accessibilityLabel("Sports Coach AI")
   }
 
   /// Sound-in-video toggle. Brightens on, dims/slashes when muted; locked until

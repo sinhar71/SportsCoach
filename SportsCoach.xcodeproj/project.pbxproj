@@ -11,6 +11,15 @@
 		5ACA3A2C3092BC950006D3CF /* SportsCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACA3A2B3092BC950006D3CF /* SportsCoachApp.swift */; };
 		5ACA3A303093A91A0006D3CF /* WearablesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACA3A2E3093A91A0006D3CF /* WearablesViewModel.swift */; };
 		5ACA3A313093A91A0006D3CF /* CameraViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACA3A2D3093A91A0006D3CF /* CameraViewModel.swift */; };
+		5AEAA4AC3093D03D00D0DEF9 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4AB3093D03C00D0DEF9 /* ChatMessage.swift */; };
+		5AEAA4B23093D08C00D0DEF9 /* CoachChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4B13093D08C00D0DEF9 /* CoachChatView.swift */; };
+		5AEAA4B63093DA6200D0DEF9 /* FrameBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4B53093DA6200D0DEF9 /* FrameBuffer.swift */; };
+		5AEAA4B83093DA9000D0DEF9 /* CoachAnalysisService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4B73093DA9000D0DEF9 /* CoachAnalysisService.swift */; };
+		5AEAA4C03093E84000D0DEF9 /* OllamaSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4BF3093E84000D0DEF9 /* OllamaSettingsView.swift */; };
+		5AEAA4C430991AD300D0DEF9 /* ChatHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4C330991AD300D0DEF9 /* ChatHistoryStore.swift */; };
+		5AEAA4C630991AFE00D0DEF9 /* ChatHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4C530991AFE00D0DEF9 /* ChatHistoryView.swift */; };
+		5AEAA4C8309AB56C00D0DEF9 /* FramePreviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4C7309AB56C00D0DEF9 /* FramePreviewSheet.swift */; };
+		5AEAA4CA309AB83000D0DEF9 /* CoachChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEAA4C9309AB83000D0DEF9 /* CoachChatViewModel.swift */; };
 		8FD96B812E6F0A9800F56AB1 /* HomeScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD96B722E6F0A9800F56AB1 /* HomeScreenView.swift */; };
 		8FD96B8A2E6F0A9800F56AB1 /* CapturePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD96B742E6F0A9800F56AB1 /* CapturePreviewView.swift */; };
 		8FD96B8D2E6F0A9800F56AB1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8FD96B772E6F0A9800F56AB1 /* Assets.xcassets */; };
@@ -67,6 +76,15 @@
 		5ACA3A2B3092BC950006D3CF /* SportsCoachApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportsCoachApp.swift; sourceTree = "<group>"; };
 		5ACA3A2D3093A91A0006D3CF /* CameraViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewModel.swift; sourceTree = "<group>"; };
 		5ACA3A2E3093A91A0006D3CF /* WearablesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WearablesViewModel.swift; sourceTree = "<group>"; };
+		5AEAA4AB3093D03C00D0DEF9 /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		5AEAA4B13093D08C00D0DEF9 /* CoachChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachChatView.swift; sourceTree = "<group>"; };
+		5AEAA4B53093DA6200D0DEF9 /* FrameBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameBuffer.swift; sourceTree = "<group>"; };
+		5AEAA4B73093DA9000D0DEF9 /* CoachAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachAnalysisService.swift; sourceTree = "<group>"; };
+		5AEAA4BF3093E84000D0DEF9 /* OllamaSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OllamaSettingsView.swift; sourceTree = "<group>"; };
+		5AEAA4C330991AD300D0DEF9 /* ChatHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatHistoryStore.swift; sourceTree = "<group>"; };
+		5AEAA4C530991AFE00D0DEF9 /* ChatHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatHistoryView.swift; sourceTree = "<group>"; };
+		5AEAA4C7309AB56C00D0DEF9 /* FramePreviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FramePreviewSheet.swift; sourceTree = "<group>"; };
+		5AEAA4C9309AB83000D0DEF9 /* CoachChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachChatViewModel.swift; sourceTree = "<group>"; };
 		8FD96B722E6F0A9800F56AB1 /* HomeScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreenView.swift; sourceTree = "<group>"; };
 		8FD96B742E6F0A9800F56AB1 /* CapturePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturePreviewView.swift; sourceTree = "<group>"; };
 		8FD96B772E6F0A9800F56AB1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -132,6 +150,12 @@
 			children = (
 				5ACA3A2D3093A91A0006D3CF /* CameraViewModel.swift */,
 				5ACA3A2E3093A91A0006D3CF /* WearablesViewModel.swift */,
+				5AEAA4B53093DA6200D0DEF9 /* FrameBuffer.swift */,
+				5AEAA4B73093DA9000D0DEF9 /* CoachAnalysisService.swift */,
+				5AEAA4C330991AD300D0DEF9 /* ChatHistoryStore.swift */,
+				5AEAA4C530991AFE00D0DEF9 /* ChatHistoryView.swift */,
+				5AEAA4C7309AB56C00D0DEF9 /* FramePreviewSheet.swift */,
+				5AEAA4C9309AB83000D0DEF9 /* CoachChatViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -177,6 +201,9 @@
 				8FD96B782E6F0A9800F56AB1 /* SportsCoach.entitlements */,
 				8FD96B7B2E6F0A9800F56AB1 /* Info.plist */,
 				E66CC01A2F3E1A9300B07379 /* TestResources */,
+				5AEAA4AB3093D03C00D0DEF9 /* ChatMessage.swift */,
+				5AEAA4B13093D08C00D0DEF9 /* CoachChatView.swift */,
+				5AEAA4BF3093E84000D0DEF9 /* OllamaSettingsView.swift */,
 			);
 			path = SportsCoach;
 			sourceTree = "<group>";
@@ -357,22 +384,31 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5AEAA4C430991AD300D0DEF9 /* ChatHistoryStore.swift in Sources */,
+				5AEAA4B83093DA9000D0DEF9 /* CoachAnalysisService.swift in Sources */,
+				5AEAA4AC3093D03D00D0DEF9 /* ChatMessage.swift in Sources */,
+				5AEAA4CA309AB83000D0DEF9 /* CoachChatViewModel.swift in Sources */,
 				8FD96B812E6F0A9800F56AB1 /* HomeScreenView.swift in Sources */,
 				8FFD60542E849D0D0035E446 /* RegistrationView.swift in Sources */,
 				8FFD60602E84A2F70035E446 /* MainAppView.swift in Sources */,
 				8FD96B8A2E6F0A9800F56AB1 /* CapturePreviewView.swift in Sources */,
+				5AEAA4B63093DA6200D0DEF9 /* FrameBuffer.swift in Sources */,
+				5AEAA4C630991AFE00D0DEF9 /* ChatHistoryView.swift in Sources */,
 				D7A0000000000000000000A4 /* VideoRecorder.swift in Sources */,
 				D7A0000000000000000000A6 /* VideoCaptureHandler.swift in Sources */,
+				5AEAA4C03093E84000D0DEF9 /* OllamaSettingsView.swift in Sources */,
 				D7A0000000000000000000A8 /* VideoFrameDecoder.swift in Sources */,
 				5ACA3A303093A91A0006D3CF /* WearablesViewModel.swift in Sources */,
 				5ACA3A313093A91A0006D3CF /* CameraViewModel.swift in Sources */,
 				5ACA3A2C3092BC950006D3CF /* SportsCoachApp.swift in Sources */,
+				5AEAA4C8309AB56C00D0DEF9 /* FramePreviewSheet.swift in Sources */,
 				D7A0000000000000000000AA /* AudioInputHandler.swift in Sources */,
 				D7A0000000000000000000AC /* AudioCaptureHandler.swift in Sources */,
 				D7A0000000000000000000B2 /* CameraView.swift in Sources */,
 				8FFD5FF52E8422580035E446 /* CircleButton.swift in Sources */,
 				8FFD5FF62E8422580035E446 /* CustomButton.swift in Sources */,
 				FACE0000000000000000FA02 /* TipRow.swift in Sources */,
+				5AEAA4B23093D08C00D0DEF9 /* CoachChatView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

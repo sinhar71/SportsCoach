@@ -88,6 +88,11 @@ final class CameraViewModel {
   /// Still required for glasses audio: iOS gates HFP capture behind mic permission too.
   var micDenied: Bool { AVAudioApplication.shared.recordPermission == .denied }
 
+  /// Frames captured at the moment recording stopped, ready for coach review.
+  /// Set when the user taps Stop Recording; cleared when the user confirms or
+  /// discards the frame preview. Driving `CameraView`'s frame-preview sheet.
+  var pendingCoachFrames: [UIImage] = []
+
   // MARK: - Errors
 
   /// Drives the single error alert. Uses the SDK's own `localizedDescription`
@@ -166,6 +171,9 @@ final class CameraViewModel {
   // Decodes compressed hvc1 frames for on-screen preview. Not required for
   // recording — the passthrough writer handles compressed frames directly.
   @ObservationIgnored private let videoFrameDecoder = VideoFrameDecoder()
+  // Rolling buffer of periodically-sampled frames for the Coach AI.
+  // Exposed as internal so CoachChatViewModel can drain it on Send.
+  let frameBuffer = FrameBuffer()
 
   @ObservationIgnored private var deviceMonitorTask: Task<Void, Never>?
   @ObservationIgnored private var appLifecycleTask: Task<Void, Never>?
@@ -366,6 +374,16 @@ final class CameraViewModel {
     guard isRecording else { return }
     isRecording = false
     recordingStartDate = nil
+
+    // Snapshot frames NOW — before the user looks down at the phone.
+    // Skip the most recent frameLookbackSkipSeconds worth of frames as a safety
+    // margin, then take up to maxFramesPerRequest frames before that.
+    let skipFrames = Int(OllamaConfig.frameLookbackSkipSeconds / FrameBuffer.sampleInterval)
+    let allFrames = frameBuffer.snapshot(droppingLast: skipFrames)
+    let frameCount = OllamaConfig.maxFramesPerRequest
+    pendingCoachFrames = allFrames.count > frameCount
+      ? Array(allFrames.suffix(frameCount))
+      : allFrames
     // The writer starts on the first frame after the shutter opens. If stop lands
     // before that frame arrives, wait briefly (shutter still open) so even a quick
     // recording finalizes to a file and reliably opens the preview.
@@ -519,6 +537,10 @@ final class CameraViewModel {
           if !self.hasReceivedFirstFrame {
             self.hasReceivedFirstFrame = true
           }
+          // Feed the rolling coach frame buffer. FrameBuffer rate-limits
+          // internally to sampleInterval (default 2 s) so this is a no-op
+          // for the vast majority of the 24-fps callbacks.
+          self.frameBuffer.offer(image)
         }
         // Capture the actual recording start (first written frame) once, so the timer
         // anchors to the clip's start and matches its duration.
@@ -558,6 +580,7 @@ final class CameraViewModel {
     streamState = .stopped
     currentVideoFrame = nil
     hasReceivedFirstFrame = false
+    frameBuffer.clear()
   }
 
   /// Appends a frame to the recorder. `nonisolated` so it keeps writing while the
